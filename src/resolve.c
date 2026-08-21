@@ -163,6 +163,9 @@ int supernode2sock (n3n_sock_t *sn, const char *addrIn) {
     //       IPv4 only for external use if ever required, maybe by config option
     //       hints.ai_family = AF_INET; /* enforce IPv4 */
 
+    //by sma11case
+    aihints.ai_family = AF_INET; /* enforce IPv4 */
+
     // resolve
     struct timeval time1;
     struct timeval time2;
@@ -643,7 +646,8 @@ static void request_pkt_process () {
     }
 
     struct addrinfo hints = {
-        .ai_family = AF_UNSPEC,     // Allow both
+        // .ai_family = AF_UNSPEC,     // Allow both
+        .ai_family = AF_INET,     // by sma11case
         .ai_socktype = SOCK_DGRAM,  // TODO: address this for TCP support
 #ifdef AI_ADDRCONFIG
         // Another wierd Windows ifdef
