@@ -3564,11 +3564,13 @@ static int edge_init_sockets (struct n3n_runtime_data *eee) {
     local_address_v6.sin6_port = htons(N2N_MULTICAST_PORT);
     local_address_v6.sin6_addr = in6addr_any;
 
-    eee->udp_multicast_sock_v6 = open_socket(
-        (struct sockaddr *)&local_address_v6,
-        sizeof(local_address_v6),
-        0 /* UDP */
-    );
+    eee->udp_multicast_sock_v6 = -1; //by sma11case
+    
+    // eee->udp_multicast_sock_v6 = open_socket(
+    //     (struct sockaddr *)&local_address_v6,
+    //     sizeof(local_address_v6),
+    //     0 /* UDP */
+    // );
     if(eee->udp_multicast_sock_v6 >= 0) {
         u_int enable_reuse = 1;
         setsockopt(eee->udp_multicast_sock_v6, SOL_SOCKET, SO_REUSEADDR, (char *)&enable_reuse, sizeof(enable_reuse));
